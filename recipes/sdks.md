@@ -4,18 +4,17 @@ All seven server clients make the same request as the [REST quickstart](../docs/
 
 ## Before you start
 
-Clone the [SDK repository](https://github.com/bialyjack/petlium-sdk), then follow the installation link for your language. Replace `/path/to/petlium-sdk` with the absolute path to the checkout.
-
-```sh
-git clone https://github.com/bialyjack/petlium-sdk.git
-export PETLIUM_API_URL=https://api.petlium.dev
-```
+Choose one client below. Each example uses **Petlium SDK 0.2.0**. Run the install command in your application directory. The [release archives](https://github.com/bialyjack/petlium-sdk/releases) include SHA-256 checksums.
 
 The SDKs default to `https://api.petlium.dev` and work without a key. Optionally set `PETLIUM_API_KEY` on your server for partner limits and usage tracking. To call the API without an SDK, see the [direct HTTP examples](../README.md#search-for-a-species-in-your-language).
 
 ## TypeScript
 
-[Install the TypeScript SDK](https://github.com/bialyjack/petlium-sdk/tree/main/typescript) · Node.js 20+ (ESM)
+[Install the TypeScript SDK](https://github.com/bialyjack/petlium-sdk/tree/typescript/v0.2.0/typescript) · Node.js 20+ (ESM)
+
+```sh
+npm install petlium@0.2.0
+```
 
 ```ts
 import { Petlium } from "petlium";
@@ -34,7 +33,11 @@ for (const { id, name } of page.data) {
 
 ## Go
 
-[Install the Go SDK](https://github.com/bialyjack/petlium-sdk/tree/main/go) · Go 1.17+
+[Install the Go SDK](https://github.com/bialyjack/petlium-sdk/tree/go/v0.2.0/go) · Go 1.17+
+
+```sh
+go get github.com/bialyjack/petlium-sdk/go@v0.2.0
+```
 
 ```go
 package main
@@ -62,7 +65,11 @@ func main() {
 
 ## Rust
 
-[Install the Rust SDK](https://github.com/bialyjack/petlium-sdk/tree/main/rust) · Stable Rust (2024 edition)
+[Install the Rust SDK](https://github.com/bialyjack/petlium-sdk/tree/rust/v0.2.0/rust) · Stable Rust (2024 edition)
+
+```sh
+cargo add petlium@=0.2.0
+```
 
 ```rust
 fn main() -> Result<(), petlium::Error> {
@@ -77,7 +84,11 @@ fn main() -> Result<(), petlium::Error> {
 
 ## Python
 
-[Install the Python SDK](https://github.com/bialyjack/petlium-sdk/tree/main/python) · Python 3.11+
+[Install the Python SDK](https://github.com/bialyjack/petlium-sdk/tree/python/v0.2.0/python) · Python 3.11+
+
+```sh
+python -m pip install petlium==0.2.0
+```
 
 Run this example in your application directory with a separate virtual environment. From the cookbook root, the local `petlium.py` helper can shadow the installed SDK.
 
@@ -92,7 +103,11 @@ for species in page["data"]:
 
 ## PHP
 
-[Install the PHP SDK](https://github.com/bialyjack/petlium-sdk/tree/main/php) · PHP 8.1+ with cURL
+[Install the PHP SDK](https://github.com/bialyjack/petlium-sdk/tree/php/v0.2.0/php) · PHP 8.1+ with cURL
+
+```sh
+composer require petlium/sdk:0.2.0
+```
 
 ```php
 <?php
@@ -107,7 +122,11 @@ foreach ($page['data'] as $species) {
 
 ## Ruby
 
-[Install the Ruby SDK](https://github.com/bialyjack/petlium-sdk/tree/main/ruby) · Ruby 3.1+
+[Install the Ruby SDK](https://github.com/bialyjack/petlium-sdk/tree/ruby/v0.2.0/ruby) · Ruby 3.1+
+
+```sh
+gem install petlium -v 0.2.0
+```
 
 ```ruby
 require "petlium"
@@ -119,7 +138,15 @@ page["data"].each { |species| p species.values_at("id", "name") }
 
 ## Java
 
-[Install the Java SDK](https://github.com/bialyjack/petlium-sdk/tree/main/java) · JDK 17+ with Maven
+[Install the Java SDK](https://github.com/bialyjack/petlium-sdk/tree/java/v0.2.0/java) · JDK 17+ with Maven
+
+```xml
+<dependency>
+  <groupId>dev.petlium</groupId>
+  <artifactId>petlium</artifactId>
+  <version>0.2.0</version>
+</dependency>
+```
 
 ```java
 import dev.petlium.Client;
@@ -152,9 +179,9 @@ export function loadBreeds(speciesId: string, cursor?: string) {
 }
 ```
 
-For [animal profiles](animal-profiles.md), use a checkout with the seven profile methods. In TypeScript, call `client.listEyeColors({ breed_id: breedId, lang: "pl" })`. In Python, Ruby and Rust use `list_eye_colors`, in Go use `ListEyeColors`, and in PHP and Java use `listEyeColors`. The recipe lists the method names and return fields.
+For [animal profiles](animal-profiles.md), choose the method for the requested dataset. In TypeScript, call `client.listEyeColors({ breed_id: breedId, lang: "pl" })`. In Python, Ruby and Rust use `list_eye_colors`, in Go use `ListEyeColors`, and in PHP and Java use `listEyeColors`. The recipe lists the method names and return fields.
 
-For [animal colors](animal-colors.md), use `client.listAnimalColors({ breed_id: breedId, category: "coat", strict: true })` in TypeScript. The Python, Ruby and Rust method is `list_animal_colors`, Go uses `ListAnimalColors`, and PHP and Java use `listAnimalColors`. Use the SDK checkout containing this method.
+For [animal colors](animal-colors.md), use `client.listAnimalColors({ breed_id: breedId, category: "coat", strict: true })` in TypeScript. The Python, Ruby and Rust method is `list_animal_colors`, Go uses `ListAnimalColors`, and PHP and Java use `listAnimalColors`.
 
 For [blood groups](blood-groups.md), call `client.listBloodGroups(speciesId, { classification: "clinical" })`. Keep the catalog metadata even when the data array is empty. For [taxonomy](taxonomy.md), pass a linked taxon ID from `species.taxa` to `client.getTaxon`.
 

@@ -9,7 +9,7 @@ Try a [species search](https://api.petlium.dev/v1/species?q=dog&lang=pl&limit=5)
 | [Connect with OAuth](docs/mcp-oauth.md) | [Claude](docs/mcp-oauth.md#claude) · [ChatGPT](docs/mcp-oauth.md#chatgpt) · [Cursor](docs/mcp-oauth.md#cursor) · [Claude Code](docs/mcp-oauth.md#claude-code) · [OpenClaw](docs/mcp-oauth.md#openclaw) · [Hermes](docs/mcp-oauth.md#hermes) · [Codex](docs/mcp-oauth.md#codex) |
 | Local stdio with a partner key | [Claude Desktop](docs/agents.md#claude-desktop) · [Cursor](docs/agents.md#cursor) · [Claude Code](docs/agents.md#claude-code) · [OpenClaw](docs/agents.md#openclaw) · [Hermes](docs/agents.md#hermes-agent) · [Codex](docs/agents.md#codex) |
 | Configure tools and skills | [How to edit mcp.json](docs/agents.md#how-to-add-petlium-to-mcpjson) · [Install the agent skill](docs/agents.md#install-the-skill) |
-| Use an official server SDK | [TypeScript, Go, Rust, Python, PHP, Ruby and Java](recipes/sdks.md) · [SDK repository](https://github.com/bialyjack/petlium-sdk) |
+| Use an official server SDK (0.2.0) | [TypeScript, Go, Rust, Python, PHP, Ruby and Java](recipes/sdks.md) · [SDK repository](https://github.com/bialyjack/petlium-sdk) |
 | Try an authenticated request | [First request](docs/authentication.md) |
 | Switch languages without losing a selection | [Regional variants and fallback](recipes/localization.md) · [Python example](examples/localization.py) |
 | Build a bilingual intake form | [Species and breeds](recipes/species-and-breeds.md) · [Python example](examples/picker.py) |
@@ -29,7 +29,7 @@ Add `https://mcp.petlium.dev/mcp` as a Streamable HTTP server. Choose OAuth, sig
 
 ## Search for a species in your language
 
-These examples call REST directly. For the same search with a client library, see the [SDK recipe](recipes/sdks.md). Enter `dog` to request up to five results with Polish display names. Compare the returned `id` and `name` fields across clients. Change the search by replacing the last argument or entering another name in the browser.
+These examples call REST directly. For the same search with SDK 0.2.0, see the [SDK recipe](recipes/sdks.md). Enter `dog` to request up to five results with Polish display names. Compare the returned `id` and `name` fields across clients. Change the search by replacing the last argument or entering another name in the browser.
 
 All 15 REST catalog endpoints and the official SDKs work without an API key. The [animal profiles](recipes/animal-profiles.md) and [localization](recipes/localization.md) examples accept anonymous requests. The other standalone examples demonstrate partner access. Run them from the repository root with `PETLIUM_API_KEY` in the backend environment. See [authentication](docs/authentication.md) for local setup. The examples default to https://api.petlium.dev. Set PETLIUM_API_URL only to a trusted API origin, since the server sends your key there. Never accept this setting from a browser request.
 
