@@ -159,3 +159,5 @@ For [animal colors](animal-colors.md), use `client.listAnimalColors({ breed_id: 
 For [blood groups](blood-groups.md), call `client.listBloodGroups(speciesId, { classification: "clinical" })`. Keep the catalog metadata even when the data array is empty. For [taxonomy](taxonomy.md), pass a linked taxon ID from `species.taxa` to `client.getTaxon`.
 
 See [pagination and identity](pagination.md) for merged IDs and [authentication](../docs/authentication.md) for HTTP errors. On a 429, wait for the number of seconds in `Retry-After` before sending another request.
+
+See [regional variants and fallback](localization.md) to check for an exact label and keep the selection when switching languages.

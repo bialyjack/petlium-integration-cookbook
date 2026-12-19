@@ -7,3 +7,5 @@
 5. On locale change, resolve the saved IDs with the new lang. Keep the IDs stable even when the displayed names change.
 
 [Run the Python example](../examples/picker.py) to inspect the available labels.
+
+See [regional variants and fallback](localization.md) to check for an exact label and keep the selection when switching languages.

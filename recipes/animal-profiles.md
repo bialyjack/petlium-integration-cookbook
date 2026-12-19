@@ -41,3 +41,5 @@ Keep filters unchanged while following `next_cursor`. A missing value means unkn
 ## Use MCP
 
 Ask the assistant to call `list_eye_colors` with `scope="breed"` and `limit=1`, then repeat with the returned `breed_id` and `lang="pl"`. Ask for the population and source keys alongside each name. For attribution, match each string in `sources` to `sources[].system` in `GET /v1/license`.
+
+See [regional variants and fallback](localization.md) to check for an exact label and keep the selection when switching languages.
