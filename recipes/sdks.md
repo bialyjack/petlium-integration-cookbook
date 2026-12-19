@@ -16,6 +16,12 @@ The SDKs default to `https://api.petlium.dev` and work without a key. Optionally
 npm install petlium@0.2.0
 ```
 
+If npm has not indexed the version yet, install the same archive from GitHub Releases.
+
+```sh
+npm install https://github.com/bialyjack/petlium-sdk/releases/download/typescript/v0.2.0/petlium-0.2.0.tgz
+```
+
 ```ts
 import { Petlium } from "petlium";
 
@@ -108,6 +114,15 @@ for species in page["data"]:
 ```sh
 composer require petlium/sdk:0.2.0
 ```
+
+If Packagist has not indexed the tag yet, register the official PHP repository in your project and retry the install.
+
+```sh
+composer config repositories.petlium vcs https://github.com/bialyjack/petlium-sdk-php
+composer require petlium/sdk:0.2.0
+```
+
+Once Packagist lists the release, remove the extra repository with `composer config --unset repositories.petlium`.
 
 ```php
 <?php
